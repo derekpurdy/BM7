@@ -32,6 +32,8 @@ Select 'HACS' (usual on the left bar), add then choose from menu 'Custom reposit
 
 Go to "Settings', next 'Devices & services', select 'Integration' and use 'ADD INTEGRATION'
 
+If the monitor broadcasts only its Bluetooth address as its name, look for `BM7` followed by that address. Verify the address before selecting it, since other Bluetooth devices can also advertise the `FFF0` service.
+
 In the configuration process, you need to provide some information. This includes the battery voltage, type, method of calculating its condition or percentage. You can also specify the intervals at which data should be downloaded from the BM7 device. You can also correct the temperature and voltage provided by the BM7 device by providing their offset. It is also possible to change the temperature unit.
 
 ### Battery Voltage supported

@@ -13,6 +13,11 @@
     },
     {
       "connectable": true,
+      "manufacturer_id": 76,
+      "manufacturer_data_start": [ 2, 21, 135, 242, 35, 184, 35, 31, 187, 207, 115, 248, 135, 148, 184, 183, 8, 83 ]
+    },
+    {
+      "connectable": true,
       "manufacturer_id": 10346,
       "manufacturer_data_start": [ 29, 149, 234, 19, 43, 237, 65, 254, 240, 204, 248, 156, 169, 74 ]
     },
