@@ -29,6 +29,7 @@ from homeassistant.helpers import selector
 from home_assistant_bluetooth import BluetoothServiceInfoBleak
 
 from .const import (
+    BM7_SERVICE_UUID,
     CONF_BLUETOOTH_SCANNER,
     CONF_TEMPERATURE_OFFSET,
     CONF_TEMPERATURE_UNIT,
@@ -246,7 +247,10 @@ class BM7ConfigFlow(ConfigFlow, domain=DOMAIN):
 
     def _get_name(self, service_info: BluetoothServiceInfoBleak) -> str:
         """Get the name of the device."""
-        return f"{service_info.name} {service_info.address}" if service_info.name else f"BM7 {service_info.address}"
+        name = service_info.name
+        if not name or name.lower() == service_info.address.lower():
+            name = "BM7"
+        return f"{name} {service_info.address}"
 
     async def bluetooth_config(self) -> dict[str, Any]:
         """Return the loaded Bluetooth configuration."""
@@ -306,15 +310,13 @@ class BM7ConfigFlow(ConfigFlow, domain=DOMAIN):
         return devices
 
     async def _is_valid_device(self, service_info: BluetoothServiceInfoBleak) -> bool:
-        """Check if the device matches the required UUIDs and is not already installed."""
+        """Match the BM7 service, local name, or manufacturer signature."""
         bluetooth_config = await self.bluetooth_config()
         _LOGGER.debug(
             "Checking if device %s exist in %s", service_info, bluetooth_config
         )
-        is_valid: bool = any(
-            any(item.get("service_data_uuid") == uuid for item in bluetooth_config)
-            for uuid in service_info.service_uuids
-        ) or any(
+        # The manifest also lists generic services such as GAP and GATT.
+        is_valid = BM7_SERVICE_UUID in service_info.service_uuids or any(
             item.get("local_name")
             and service_info.name
             and fnmatch.fnmatchcase(service_info.name, item["local_name"])

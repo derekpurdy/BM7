@@ -13,6 +13,7 @@ COMPONENT = "component"
 PLATFORMS: set[Platform] = {Platform.SENSOR}
 
 # BM7 Bluetooth Device parameters
+BM7_SERVICE_UUID = "0000fff0-0000-1000-8000-00805f9b34fb"
 # Characteristic UUIDs for the BM7 device
 CHARACTERISTIC_UUID_WRITE = "FFF3"
 # Characteristic UUID for notifications from the BM7 device
